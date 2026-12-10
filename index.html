@@ -3,21 +3,21 @@
 <title>VehiVita Sichtbefund – Klick-Prototyp und Demo-App | Steffen Lerch</title>
 <meta name="description" content="VehiVita Sichtbefund: faire Leasingrückgaben mit KI-Unterstützung. Capstone-Projekt von Steffen Lerch, Product Owner.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#1C1E22;color:#C9D0D7;font-family:Inter,Arial,sans-serif;line-height:1.5}
+*{box-sizing:border-box}body{margin:0;background:#FFFFFF;color:#2B2F36;font-family:Inter,Arial,sans-serif;line-height:1.5}
 .w{max-width:1040px;margin:0 auto;padding:40px 24px 56px;display:flex;flex-direction:column;gap:28px}
-.k{color:#D9B26F;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-h1{color:#EEF1F4;font-size:clamp(28px,5vw,44px);line-height:1.1;margin:6px 0 0}
-h2{color:#EEF1F4;font-size:22px;margin:0 0 12px}
+.k{color:#9A6B1F;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{color:#14171C;font-size:clamp(28px,5vw,44px);line-height:1.1;margin:6px 0 0}
+h2{color:#14171C;font-size:22px;margin:0 0 12px}
 .hero{width:100%;border-radius:16px;display:block}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#D9B26F;color:#1C1E22;font-weight:700;text-decoration:none}
-.btn.sec{background:transparent;color:#EEF1F4;border:1px solid #3A3E46}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#9A6B1F;color:#FFFFFF;font-weight:700;text-decoration:none}
+.btn.sec{background:transparent;color:#14171C;border:1px solid #D8DBE0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.card{background:#26292F;border-radius:14px;padding:18px}.card b{color:#D9B26F;font-size:26px;display:block}
+.card{background:#F4F1EA;border-radius:14px;padding:18px}.card b{color:#9A6B1F;font-size:26px;display:block}
 .scr{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
-.scr figure{margin:0;text-align:center;color:#9BA4AE;font-size:14px}.scr img{width:100%;max-height:420px;object-fit:contain}
-.flow{background:#fff;border-radius:12px;padding:10px}.flow img{width:100%;display:block}
-footer{border-top:1px solid #3A3E46;padding-top:18px;color:#9BA4AE;font-size:14px}
+.scr figure{margin:0;text-align:center;color:#5F6670;font-size:14px}.scr img{width:100%;max-height:420px;object-fit:contain}
+.flow{position:relative;display:block;width:100%;background:#fff;border:1px solid #D8DBE0;border-radius:12px;padding:10px;cursor:zoom-in;transition:transform .15s,box-shadow .15s}.flow:hover{transform:scale(1.02);box-shadow:0 8px 30px rgba(0,0,0,.5)}.flow img{width:100%;display:block}.zoom{position:absolute;right:14px;bottom:12px;background:#9A6B1F;color:#FFFFFF;font-weight:700;font-size:14px;padding:6px 12px;border-radius:8px}.lb{position:fixed;inset:0;background:rgba(10,11,13,.92);z-index:50;display:flex;flex-direction:column}.lb[hidden]{display:none}.lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;color:#FFFFFF;font-size:15px}.lbbar button{background:#D9B26F;color:#1C1E22;border:0;border-radius:10px;font-weight:700;padding:10px 16px;cursor:pointer}.lbscroll{flex:1;overflow:auto;display:flex;align-items:center;padding:0 20px 20px}.lbscroll img{height:min(60vh,640px);width:auto;max-width:none;background:#fff;border-radius:10px;padding:12px}
+footer{border-top:1px solid #D8DBE0;padding-top:18px;color:#5F6670;font-size:14px}
 </style></head><body><div class="w">
 <div><div class="k">Capstone-Projekt · Steffen Lerch · Product Owner · neue fische PM Bootcamp 2026</div>
 <h1>VehiVita Sichtbefund: faire Leasingrückgaben mit KI-Unterstützung</h1>
@@ -40,6 +40,16 @@ footer{border-top:1px solid #3A3E46;padding-top:18px;color:#9BA4AE;font-size:14p
 <figure><img src="assets/s_review.jpg" alt="Mensch prüft">3 · Mensch prüft</figure>
 <figure><img src="assets/s_cost.jpg" alt="Kostenspanne">4 · Kostenspanne (v1.2)</figure>
 </div></div>
-<div><h2>User Flow Phase 1 „Sichtbefund“</h2><div class="flow"><img src="assets/flow.jpg" alt="User Flow Phase 1"></div></div>
+<div><h2>User Flow Phase 1 „Sichtbefund“</h2><button class="flow" id="flowOpen" type="button" aria-label="User Flow groß anzeigen"><img src="assets/flow.jpg" alt="User Flow Phase 1"><span class="zoom">🔍 Zum Vergrößern klicken</span></button><p style="color:#5F6670;font-size:14px;margin:8px 0 0">Vom Login bis zur Fahrzeughistorie, mit Qualitätscheck, Mensch prüft und Streitfall-Pfad.</p></div>
+<div id="lb" class="lb" hidden><div class="lbbar"><span>User Flow Phase 1 „Sichtbefund“ · seitlich scrollen oder wischen</span><button id="lbClose" type="button" aria-label="Schließen">✕ Schließen</button></div><div class="lbscroll"><img src="assets/flow-gross.png" alt="User Flow Phase 1 groß"></div></div>
+<script>
+(function(){var lb=document.getElementById('lb');
+function open(){lb.hidden=false;document.body.style.overflow='hidden';}
+function close(){lb.hidden=true;document.body.style.overflow='';}
+document.getElementById('flowOpen').addEventListener('click',open);
+document.getElementById('lbClose').addEventListener('click',close);
+lb.addEventListener('click',function(e){if(e.target===lb)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
+</script>
 <footer>Konzept-Demo: Die KI-Erkennung ist simuliert, Fotoaufnahme und Qualitätscheck laufen echt im Browser. Es werden keine Daten an einen Server gesendet.<br>Steffen Lerch · Product Owner · 15+ Jahre Automobilbranche</footer>
 </div></body></html>
